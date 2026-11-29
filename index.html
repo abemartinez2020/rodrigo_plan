@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan para Rodrigo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday family guide, calm and short
+   IDEA a school "expediente" turned into a road map: two routes on one calendar
+   PICTURE time-scaled timeline (dic 2026 to 2029): esperar a los 18 vs retomar ya
+   COLOUR white ground, ink #14161a, deep teal #0b5d63 leads, warm orange #c4471a marks "hoy" and warnings
+   TYPE Libre Caslon Text headings + Inter text
+   LAYOUT title + 3 verdict cards, timeline full width; then short sections; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8ecec);--soft:light-dark(#5a6167,#9fb0b2);--teal:light-dark(#0b5d63,#5cc3c9);--tealbg:light-dark(#e6f1f1,#123033);--warm:light-dark(#c4471a,#ff8a5c);--warmbg:light-dark(#fdeee7,#3a2016);--rule:light-dark(#dfe3e5,#24363a);--card:light-dark(#f6f8f8,#132024);--gold:light-dark(#8a6a00,#e2c15a);--goldbg:light-dark(#fbf4dc,#2e2a14)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;line-height:1.12;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(25px,3.2vw,32px);margin-bottom:10px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:.5em 0}
+a{color:var(--teal);text-underline-offset:3px;overflow-wrap:anywhere}
+.hero{background:var(--tealbg);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.lead{font-size:18px;max-width:62ch;margin-top:14px}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:22px}
+.v{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.v b{display:block;font-size:15px;color:var(--teal);margin-bottom:4px}
+.v.warn b{color:var(--warm)}
+.tl{margin-top:26px;background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:18px clamp(12px,2vw,24px) 14px}
+.small{font-size:14px;color:var(--soft)}
+.axis{position:relative;height:22px;margin:14px 0 26px;margin-left:var(--lab)}
+.axis span{position:absolute;transform:translateX(-50%);font-size:13px;color:var(--soft);white-space:nowrap}
+.rows{--lab:150px}
+.row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;margin:8px 0}
+.row .name{font-weight:600;font-size:14px;padding-right:10px;line-height:1.3}
+.track{position:relative;height:34px;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px calc(100%/6));border-radius:4px}
+.seg{position:absolute;top:4px;bottom:4px;border-radius:5px;font-size:12.5px;font-weight:600;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.s-wait{background:repeating-linear-gradient(135deg,var(--rule) 0 6px,transparent 6px 12px);color:var(--soft);border:1px dashed var(--soft)}
+.s-tram{background:var(--goldbg);color:var(--gold);border:1px solid var(--gold)}
+.s-study{background:var(--teal);color:var(--bg)}
+.s-tech{background:var(--warmbg);color:var(--warm);border:1px solid var(--warm)}
+.flag{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--warm);border-radius:2px}
+.flag i{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;color:var(--warm);white-space:nowrap}
+.cert{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--gold);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--gold)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+nav.toc a{background:var(--bg);border:1px solid var(--rule);border-radius:99px;padding:6px 14px;font-size:14px;text-decoration:none;color:var(--ink)}
+section{border-top:1px solid var(--rule)}
+.intro{max-width:68ch}
+.scroll{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--rule)}
+th{font-size:13px;color:var(--soft);font-weight:600;background:var(--card)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;white-space:nowrap;margin:1px 0}
+.ok{background:var(--tealbg);color:var(--teal)}
+.no{background:var(--warmbg);color:var(--warm)}
+.mid{background:var(--goldbg);color:var(--gold)}
+.inf{font-size:12px;font-weight:600;color:var(--gold);background:var(--goldbg);border-radius:4px;padding:0 5px;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(19em,1fr));gap:16px;margin-top:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.card ul{margin:.4em 0;padding-left:1.2em}
+.card li{margin:.25em 0}
+.card.first{border:2px solid var(--teal);background:var(--tealbg)}
+.callout{border-left:4px solid var(--teal);background:var(--tealbg);padding:14px 18px;border-radius:0 10px 10px 0;margin-top:16px}
+.callout.w{border-color:var(--warm);background:var(--warmbg)}
+.msg{background:var(--bg);border:1px dashed var(--teal);border-radius:10px;padding:16px 18px;font-size:15.5px;white-space:pre-line}
+.copy{margin-top:10px;font:600 14px Inter,sans-serif;background:var(--teal);color:var(--bg);border:0;border-radius:8px;padding:10px 16px;cursor:pointer;min-height:44px}
+.copy:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.who{font-size:13px;font-weight:700;color:var(--teal);margin-top:10px}
+.who.m{color:var(--warm)}
+.who.o{color:var(--gold)}
+.who.a{color:var(--soft)}
+.checks{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:10px}
+.checks li{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px 12px 44px;position:relative}
+.checks li::before{content:"";position:absolute;left:14px;top:15px;width:18px;height:18px;border:2px solid var(--teal);border-radius:4px}
+.checks li small{display:block;color:var(--soft);font-size:13.5px;margin-top:3px}
+.links{columns:2 18em;column-gap:28px;padding-left:1.1em}
+.links li{margin:.35em 0;break-inside:avoid}
+footer{font-size:13.5px;color:var(--soft)}
+@media(max-width:600px){.rows{--lab:92px}.row .name{font-size:12.5px}.seg{font-size:11px;padding:0 5px}table{font-size:13.5px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--soft);font-size:12.5px}}
+</style>
+
+<header class="band hero">
+<div class="wrap">
+  <p class="small" style="margin:0 0 8px">Actualizado el 29 de noviembre de 2026 · Querétaro</p>
+  <h1>Plan para que Rodrigo termine la prepa y se prepare en tecnología</h1>
+  <p class="lead"><b>En corto:</b> Rodrigo tiene 17 años y cumple 18 el 7 de noviembre de 2027. No tiene que esperar a esa fecha. Puede inscribirse este mes a Prepa Abierta del COBAQ, empezar a aprender programación desde casa, y tener a una orientadora que le dé seguimiento cada semana.</p>
+  <div class="verdict">
+    <div class="v"><b>1. Prepa ya</b>Prepa Abierta COBAQ: sin edad mínima, inscripción todo el año, unos $3,000 en total.</div>
+    <div class="v"><b>2. Tecnología en paralelo</b>Cursos gratis en línea que no piden prepa. Los bootcamps serios sí la piden.</div>
+    <div class="v warn"><b>3. Acompañamiento</b>Ya dejó la prepa dos veces. La orientadora es para que esta vez sí termine.</div>
+  </div>
+
+  <div class="tl" aria-label="Línea de tiempo comparando rutas">
+    <h3>¿Cuándo termina la prepa? Dos rutas en el mismo calendario</h3>
+    <p class="small" style="margin:2px 0 0">Estimación. Depende de cuántas materias le reconozcan.</p>
+    <div class="rows" id="rows"></div>
+    <div class="legend">
+      <span style="--c:var(--goldbg)">Trámites</span><span style="--c:var(--teal)">Estudiando la prepa</span><span style="--c:var(--rule)">Esperando</span><span style="--c:var(--warmbg)">Tecnología</span><span style="--c:var(--gold)">Certificado (estimado)</span>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Secciones">
+    <a href="#contactar">A quién contactar</a><a href="#pasos">Pasos a seguir</a><a href="#prepa">La prepa</a><a href="#tecnologia">Tecnología</a><a href="#confirmar">Por confirmar</a><a href="#enlaces">Enlaces</a>
+  </nav>
+</div>
+</header>
+
+<section class="band" id="contactar"><div class="wrap">
+  <h2>A quién contactar</h2>
+  <p class="intro">Son dos contactos distintos: una <b>orientadora</b> que trabaje con Rodrigo y le dé seguimiento, y la <b>oficina de Prepa Abierta</b> para los trámites. Las orientadoras son psicólogas, no expertas en tecnología; su papel es ayudarlo a organizarse y no abandonar.</p>
+  <div class="grid3">
+    <div class="card first"><span class="tag ok">Contactar primero</span><h3 style="margin-top:8px">Lic. Paulina López González</h3><p>Presencial en Querétaro. Orientación vocacional, adolescentes, asesoría a padres y <b>seguimiento</b> declarado.</p><p class="small">Valle de Mompani 360, Valle de Santiago, Qro. · Precio no publicado · <a href="https://www.doctoralia.com.mx/perfil/paulina-lopez-gonzalez">Doctoralia</a></p></div>
+    <div class="card"><span class="tag mid">Si prefiere en línea</span><h3 style="margin-top:8px">Lic. Soraida Cerón</h3><p>Orientación vocacional por videollamada. Su perfil dice que trabaja con adolescentes.</p><p class="small">Desde $450 por sesión · <a href="https://www.doctoralia.com.mx/perfil/soraida-ceron">Doctoralia</a></p></div>
+    <div class="card"><span class="tag mid">Si no responden en 3 o 4 días</span><h3 style="margin-top:8px">Psic. Jennifer López Nava</h3><p>Evaluación y orientación vocacional, psicoterapia de jóvenes. Agenda en línea.</p><p class="small">Hospital San José, Av. Constituyentes 302, cons. 514 · Desde $900 · <a href="https://www.topdoctors.mx/queretaro-ciudad/evaluacion-psicologica-y-de-orientacion-vocacional/">Top Doctors</a></p></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Para los trámites: Prepa Abierta COBAQ</h3><p>CECEQ Manuel Gómez Morín, entrada A, sala 8. Av. Constituyentes esq. Luis Pasteur.<br>Tel. <b>442 248 2869</b> · prepabierta@e.cobaq.edu.mx · Lunes a viernes, 8:30 a 17:30.</p><p class="small">Equivalencias: equivalencias@e.cobaq.edu.mx · 442 291 9400 ext. 1403</p></div>
+    <div><h3>Mensaje para la orientadora</h3>
+      <div class="msg" id="msg">Hola, buen día. Busco orientación para mi sobrino Rodrigo, de 17 años, en Querétaro. Lleva unos dos años de atraso en la prepa y la dejó dos veces. Él pidió ayuda; quiere terminar la prepa y prepararse en programación o sistemas.
+
+¿Podría reunirse con él, revisar su situación escolar, ayudarle a armar un plan de estudio y darle seguimiento directamente durante los próximos meses? ¿Cuál es el costo por sesión y qué disponibilidad tiene? Su mamá estaría en contacto también.
+
+Muchas gracias.</div>
+      <button class="copy" id="copy" type="button">Copiar mensaje</button> <span class="small" id="copied" aria-live="polite"></span>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="pasos"><div class="wrap">
+  <h2>Pasos a seguir: primeros 90 días</h2>
+  <p class="intro">Abrahan solo hace el primer contacto con la orientadora. Lo demás lo llevan Rodrigo, su mamá y la orientadora.</p>
+  <div class="grid3">
+    <div class="card"><h3>Semanas 1 y 2 · diciembre</h3>
+      <div class="who a">Abrahan</div><ul><li>Enviar el mensaje a Paulina López (o Soraida Cerón) y pasar el contacto.</li></ul>
+      <div class="who m">Mamá</div><ul><li>Juntar acta, CURP, certificado de secundaria, boletas y su INE.</li><li>Pedir el certificado parcial a la última escuela.</li><li>Llamar al COBAQ y tomar la plática informativa.</li></ul>
+      <div class="who">Rodrigo</div><ul><li>Responder la lista "Por confirmar".</li><li>Abrir cuenta en freeCodeCamp y hacer la primera lección.</li></ul>
+    </div>
+    <div class="card"><h3>Semanas 3 a 6 · enero</h3>
+      <div class="who o">Orientadora</div><ul><li>Entender por qué dejó la prepa y armar un horario realista.</li><li>Sesión cada semana o cada 15 días.</li></ul>
+      <div class="who m">Mamá</div><ul><li>Inscribirlo y pedir la equivalencia.</li></ul>
+      <div class="who">Rodrigo</div><ul><li>Estudiar 1 o 2 módulos con asesoría del COBAQ.</li><li>3 o 4 horas por semana de programación.</li></ul>
+    </div>
+    <div class="card"><h3>Semanas 7 a 12 · febrero</h3>
+      <div class="who">Rodrigo</div><ul><li>Presentar sus primeros 2 exámenes.</li><li>Terminar y publicar su primera página web.</li><li>Ir a un evento gratis de BLOQUE o GDG Querétaro.</li></ul>
+      <div class="who o">Orientadora</div><ul><li>Revisar avance y elegir el siguiente curso (web o soporte).</li></ul>
+    </div>
+  </div>
+  <p class="small" style="margin-top:14px"><b>Va bien al día 90 si:</b> está inscrito, aprobó al menos 2 exámenes, no ha faltado con la orientadora y terminó su primera página web.</p>
+</div></section>
+
+<section class="band" id="prepa"><div class="wrap">
+  <h2>La prepa: por qué no esperar</h2>
+  <p class="intro">Verificamos en las páginas oficiales del COBAQ, Prepa en Línea-SEP y la UAQ: <b>ninguna pide 18 años</b>. Un menor se inscribe con la INE de su mamá o tutor.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Opción</th><th>Costo</th><th>Cómo es</th><th>Duración</th><th>Entrada</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Opción"><b>Prepa Abierta COBAQ</b><br><span class="tag ok">Recomendada</span></td><td data-l="Costo">Inscripción $494, examen $101 c/u, asesoría $61, certificado $196</td><td data-l="Cómo">22 exámenes a su ritmo, con asesorías presenciales o virtuales</td><td data-l="Duración">12 a 18 meses <span class="inf">estimado</span></td><td data-l="Entrada">Todo el año</td></tr>
+      <tr><td data-l="Opción"><b>Prepa en Línea-SEP</b></td><td data-l="Costo">Gratis</td><td data-l="Cómo">En línea, entregas cada semana</td><td data-l="Duración">2 años y 6 meses</td><td data-l="Entrada">Por convocatoria (la de 2027 aún no sale)</td></tr>
+      <tr><td data-l="Opción"><b>Bachillerato Virtual UAQ</b></td><td data-l="Costo">Inducción $500 + inscripción</td><td data-l="Cómo">En línea, examen de admisión, 100 lugares</td><td data-l="Duración">1 año y 8 meses</td><td data-l="Entrada">Por convocatoria</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid3">
+    <div class="card"><b>Si tiene certificado parcial</b><p>Con él se pide la equivalencia y le reconocen lo aprobado: menos exámenes.</p></div>
+    <div class="card"><b>Si solo tiene boletas</b><p>Sirven para iniciar el trámite si están firmadas y selladas, pero luego piden el certificado parcial legalizado (2 meses de plazo).</p></div>
+    <div class="card"><b>Si no tiene nada</b><p>La mamá pide el certificado parcial o historial en la última escuela donde estuvo.</p></div>
+  </div>
+  <p class="small" style="margin-top:12px">Para inscribirse: comprobante de pago, acta de nacimiento, certificado de secundaria y 2 fotos tamaño infantil en blanco y negro (página del COBAQ, revisada el 29/11/2026).</p>
+</div></section>
+
+<section class="band" id="tecnologia"><div class="wrap">
+  <h2>Tecnología: ¿necesita la prepa para todo?</h2>
+  <p class="intro"><b>Para aprender, no. Para los programas más serios, sí.</b> Puede empezar hoy con cursos gratis, pero los bootcamps con apoyo para conseguir trabajo piden la prepa terminada. Por eso la prepa es el paso 1.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Programa</th><th>¿Necesita prepa?</th><th>Costo</th><th>Qué aprende</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Programa"><b><a href="https://www.freecodecamp.org/espanol/learn">freeCodeCamp</a></b> (en línea)</td><td data-l="¿Prepa?"><span class="tag ok">No</span></td><td data-l="Costo">Gratis</td><td data-l="Aprende">Páginas web: HTML, CSS, JavaScript. <b>Por aquí empezar.</b></td></tr>
+      <tr><td data-l="Programa"><b><a href="https://platzi.com/precios/">Platzi</a></b> (en línea)</td><td data-l="¿Prepa?"><span class="tag ok">No</span></td><td data-l="Costo">Curso de Programación Básica gratis; plan anual USD $249</td><td data-l="Aprende">Rutas de programación e inglés técnico</td></tr>
+      <tr><td data-l="Programa"><b><a href="https://icateq.edu.mx/planteles.php">ICATEQ</a></b> (presencial)</td><td data-l="¿Prepa?"><span class="tag ok">No</span> desde 15 años</td><td data-l="Costo">Bajo, no publicado</td><td data-l="Aprende">Informática y reparación de computadoras</td></tr>
+      <tr><td data-l="Programa"><b><a href="https://grow.google/intl/es/google-career-certificates/">Soporte de TI de Google</a></b> (en línea)</td><td data-l="¿Prepa?"><span class="tag ok">No</span></td><td data-l="Costo">Suscripción de Coursera, con ayuda financiera</td><td data-l="Aprende">Redes, sistemas, hardware (3 a 6 meses)</td></tr>
+      <tr><td data-l="Programa"><b><a href="https://bloqueqro.municipiodequeretaro.gob.mx/agenda-cursos">BLOQUE / Think Big Space de AWS</a></b> (presencial)</td><td data-l="¿Prepa?"><span class="tag mid">Estar inscrito</span> es para estudiantes de nivel medio superior</td><td data-l="Costo">Muchos talleres gratis</td><td data-l="Aprende">IA, robótica, videojuegos; diplomado UNAM de 120 h</td></tr>
+      <tr><td data-l="Programa"><b><a href="https://mexico.generation.org/programs/java/">Generation México</a></b> (bootcamp en línea)</td><td data-l="¿Prepa?"><span class="tag no">Sí, terminada</span> y 18 a 29 años</td><td data-l="Costo">Gratis, tiempo completo 16 semanas</td><td data-l="Aprende">Programador Java con mentores y apoyo para conseguir empleo. <b>La meta a los 18.</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><b>Orden recomendado:</b> 1) freeCodeCamp en casa mientras estudia la prepa; 2) un taller en BLOQUE o curso en ICATEQ; 3) Generation u otro bootcamp cuando tenga 18 y la prepa terminada. Para conocer a gente que trabaja en tecnología: <a href="https://gdg.community.dev/gdg-queretaro/">GDG Querétaro</a> (comunidad gratis de desarrolladores).</div>
+</div></section>
+
+<section class="band" id="confirmar"><div class="wrap">
+  <h2>Por confirmar con Rodrigo y su mamá</h2>
+  <ul class="checks">
+    <li>Último semestre y escuela<small>Si fue CONALEP u otro sistema estatal, la equivalencia va a la SEDEQ.</small></li>
+    <li>Materias aprobadas<small>Entre más, menos exámenes.</small></li>
+    <li>Boletas o certificado parcial<small>Si no lo tiene, pedirlo es el primer trámite.</small></li>
+    <li>Por qué dejó la prepa las dos veces<small>Lo primero que debe trabajar la orientadora.</small></li>
+    <li>Computadora e internet en casa<small>Necesarios para los cursos en línea.</small></li>
+  </ul>
+</div></section>
+
+<section class="band" id="enlaces"><div class="wrap">
+  <h2>Enlaces</h2>
+  <ul class="links">
+    <li><a href="http://www.cobaq.edu.mx/prepa_abierta2.htm">Prepa Abierta COBAQ</a></li>
+    <li><a href="https://platicainformativa.wixsite.com/queretaro">Plática informativa COBAQ</a></li>
+    <li><a href="https://forms.gle/pxZefaFModCkPJVx9">Formulario de inscripción COBAQ</a></li>
+    <li><a href="https://www.cobaq.edu.mx/pdf/Tabulador_de_cuotas_Preparatoria_Abierta_2026.pdf">Cuotas 2026 (PDF)</a></li>
+    <li><a href="https://www.cobaq.edu.mx/pdf/Guia_Revalidacion_Estudios_COBAQ.pdf">Guía de equivalencia (PDF)</a></li>
+    <li><a href="https://prepaenlinea.sep.gob.mx/">Prepa en Línea-SEP</a></li>
+    <li><a href="https://www.doctoralia.com.mx/perfil/paulina-lopez-gonzalez">Paulina López González</a></li>
+    <li><a href="https://www.doctoralia.com.mx/perfil/soraida-ceron">Soraida Cerón (en línea)</a></li>
+    <li><a href="https://www.topdoctors.mx/queretaro-ciudad/evaluacion-psicologica-y-de-orientacion-vocacional/">Jennifer López Nava (Top Doctors)</a></li>
+    <li><a href="https://www.freecodecamp.org/espanol/learn">freeCodeCamp en español</a></li>
+    <li><a href="https://bloqueqro.municipiodequeretaro.gob.mx/agenda-cursos">Agenda de BLOQUE</a></li>
+    <li><a href="https://mexico.generation.org/programs/java/">Generation México: Java</a></li>
+    <li><a href="https://gdg.community.dev/gdg-queretaro/">GDG Querétaro</a></li>
+  </ul>
+  <footer><p>Fuentes revisadas el 29 de noviembre de 2026; lo marcado como <span class="inf">estimado</span> es cálculo propio. Rodrigo cumple 18 el 7 de noviembre de 2027 (dato confirmado por la familia). Si termina la prepa a mediados de 2028, podría aplicar a Generation en la convocatoria siguiente.</p></footer>
+</div></section>
+
+<script>
+{
+  const months=['dic 26','jun 27','dic 27','jun 28','dic 28','jun 29','dic 29'];
+  const total=36;
+  const pct=m=>(m/total*100).toFixed(2)+'%';
+  const rows=[
+    {name:'Esperar a los 18',segs:[{a:0,b:11,c:'s-wait',t:'Esperando'},{a:11,b:13,c:'s-tram',t:'Trámites'},{a:13,b:29,c:'s-study',t:'Prepa Abierta'}],cert:29},
+    {name:'Retomar ya',segs:[{a:0,b:2,c:'s-tram',t:'Trámites'},{a:2,b:18,c:'s-study',t:'Prepa Abierta + asesorías'}],cert:18},
+    {name:'Tecnología',segs:[{a:0,b:18,c:'s-tech',t:'Cursos gratis y talleres'},{a:18.5,b:36,c:'s-tech',t:'Bootcamp (18 años + prepa)'}]}
+  ];
+  const el=document.getElementById('rows');
+  const axis='<div class="axis">'+months.map((m,i)=>'<span style="left:'+pct(i*6)+'">'+m+'</span>').join('')+'</div>';
+  const body=rows.map((r,ri)=>'<div class="row"><div class="name">'+r.name+'</div><div class="track">'+
+    r.segs.map(s=>'<div class="seg '+s.c+'" style="left:'+pct(s.a)+';width:calc('+pct(s.b-s.a)+' - 3px)" title="'+s.t+'">'+s.t+'</div>').join('')+
+    (r.cert?'<div class="cert" style="left:'+pct(r.cert)+'" title="Certificado estimado"></div>':'')+
+    (ri===0?'<div class="flag" style="left:0"><i style="left:4px;transform:none">Hoy</i></div><div class="flag" style="left:'+pct(11)+';background:var(--soft)"><i style="color:var(--soft)">Cumple 18 (7 nov)</i></div>':'')+
+    '</div></div>').join('');
+  el.innerHTML=axis+body;
+  const btn=document.getElementById('copy'),note=document.getElementById('copied');
+  btn.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(document.getElementById('msg').innerText);note.textContent='Copiado.';}
+    catch(e){note.textContent='Selecciona el texto y cópialo manualmente.';}
+  });
+}
+</script>
+
+</html>
