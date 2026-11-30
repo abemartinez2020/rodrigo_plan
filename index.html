@@ -101,12 +101,13 @@ footer{font-size:13.5px;color:var(--soft)}
   </div>
 
   <div class="tl" aria-label="Línea de tiempo comparando rutas">
-    <h3>¿Cuándo termina la prepa? Dos rutas en el mismo calendario</h3>
-    <p class="small" style="margin:2px 0 0">Estimación. Depende de cuántas materias le reconozcan.</p>
+    <h3>Si empieza ya: prepa terminada a mediados de 2028, con tecnología desde el primer mes</h3>
+    <p class="small" style="margin:2px 0 0">Estimación. Puede ser antes si le reconocen materias o si avanza 2 módulos por mes.</p>
     <div class="rows" id="rows"></div>
     <div class="legend">
-      <span style="--c:var(--goldbg)">Trámites</span><span style="--c:var(--teal)">Estudiando la prepa</span><span style="--c:var(--rule)">Esperando</span><span style="--c:var(--warmbg)">Tecnología</span><span style="--c:var(--gold)">Certificado (estimado)</span>
+      <span style="--c:var(--goldbg)">Trámites</span><span style="--c:var(--teal)">Prepa</span><span style="--c:var(--warmbg)">Tecnología</span><span style="--c:var(--gold)">Certificado (estimado)</span>
     </div>
+    <p class="small" style="margin:10px 0 0"><b style="color:var(--warm)">Si esperara a los 18:</b> empezaría hasta noviembre de 2027 y terminaría alrededor de mayo de 2029, casi un año después, y sin poder entrar antes a talleres para estudiantes ni al bootcamp.</p>
   </div>
 
   <nav class="toc" aria-label="Secciones">
@@ -231,16 +232,17 @@ Muchas gracias.</div>
   const total=36;
   const pct=m=>(m/total*100).toFixed(2)+'%';
   const rows=[
-    {name:'Esperar a los 18',segs:[{a:0,b:11,c:'s-wait',t:'Esperando'},{a:11,b:13,c:'s-tram',t:'Trámites'},{a:13,b:29,c:'s-study',t:'Prepa Abierta'}],cert:29},
-    {name:'Retomar ya',segs:[{a:0,b:2,c:'s-tram',t:'Trámites'},{a:2,b:18,c:'s-study',t:'Prepa Abierta + asesorías'}],cert:18},
-    {name:'Tecnología',segs:[{a:0,b:18,c:'s-tech',t:'Cursos gratis y talleres'},{a:18.5,b:36,c:'s-tech',t:'Bootcamp (18 años + prepa)'}]}
+    {name:'Prepa Abierta',segs:[{a:0,b:2,c:'s-tram',t:'Inicio'},{a:2,b:18,c:'s-study',t:'22 exámenes con asesorías'}],cert:18},
+    {name:'Aprender en casa',segs:[{a:0,b:4,c:'s-tech',t:'freeCodeCamp'},{a:4,b:18,c:'s-tech',t:'Platzi o Soporte TI de Google'}]},
+    {name:'Talleres y bootcamp',segs:[{a:2,b:18,c:'s-tech',t:'BLOQUE / ICATEQ (ya como estudiante)'},{a:19,b:34,c:'s-tech',t:'Bootcamp gratis (Generation)'}]}
   ];
   const el=document.getElementById('rows');
-  const axis='<div class="axis">'+months.map((m,i)=>'<span style="left:'+pct(i*6)+'">'+m+'</span>').join('')+'</div>';
+  const narrow=el.clientWidth<520;
+  const axis='<div class="axis">'+months.map((m,i)=>(narrow&&i%2)?'':'<span style="left:'+pct(i*6)+'">'+m+'</span>').join('')+'</div>';
   const body=rows.map((r,ri)=>'<div class="row"><div class="name">'+r.name+'</div><div class="track">'+
     r.segs.map(s=>'<div class="seg '+s.c+'" style="left:'+pct(s.a)+';width:calc('+pct(s.b-s.a)+' - 3px)" title="'+s.t+'">'+s.t+'</div>').join('')+
     (r.cert?'<div class="cert" style="left:'+pct(r.cert)+'" title="Certificado estimado"></div>':'')+
-    (ri===0?'<div class="flag" style="left:0"><i style="left:4px;transform:none">Hoy</i></div><div class="flag" style="left:'+pct(11)+';background:var(--soft)"><i style="color:var(--soft)">Cumple 18 (7 nov)</i></div>':'')+
+    (ri===0?'<div class="flag" style="left:0"><i style="left:4px;transform:none">Hoy</i></div><div class="flag" style="left:'+pct(18)+';background:var(--gold)"><i style="color:var(--gold)">'+(narrow?'Termina':'Prepa terminada')+'</i></div>':'')+
     '</div></div>').join('');
   el.innerHTML=axis+body;
   const btn=document.getElementById('copy'),note=document.getElementById('copied');
