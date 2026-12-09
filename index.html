@@ -18,7 +18,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1120px;margin:0 auto}
 h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;line-height:1.12;letter-spacing:-.015em;margin:0}
@@ -34,7 +34,7 @@ a{color:var(--teal);text-underline-offset:3px;overflow-wrap:anywhere}
 .v b{display:block;font-size:15px;color:var(--teal);margin-bottom:4px}
 .v.warn b{color:var(--warm)}
 .tl{margin-top:26px;background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:18px clamp(12px,2vw,24px) 14px}
-.small{font-size:14px;color:var(--soft)}
+.small{font-size:15px;color:var(--soft)}
 .axis{position:relative;height:22px;margin:14px 0 26px;margin-left:var(--lab)}
 .axis span{position:absolute;transform:translateX(-50%);font-size:13px;color:var(--soft);white-space:nowrap}
 .rows{--lab:150px}
@@ -52,18 +52,18 @@ a{color:var(--teal);text-underline-offset:3px;overflow-wrap:anywhere}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px;color:var(--soft)}
 .legend span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
 nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-nav.toc a{background:var(--bg);border:1px solid var(--rule);border-radius:99px;padding:6px 14px;font-size:14px;text-decoration:none;color:var(--ink)}
+nav.toc a{background:var(--bg);border:1px solid var(--rule);border-radius:99px;padding:10px 16px;font-size:15px;text-decoration:none;color:var(--ink)}
 section{border-top:1px solid var(--rule)}
 .intro{max-width:68ch}
 .scroll{overflow-x:auto;margin-top:14px}
-table{border-collapse:collapse;width:100%;font-size:14.5px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
 th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--rule)}
-th{font-size:13px;color:var(--soft);font-weight:600;background:var(--card)}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;white-space:nowrap;margin:1px 0}
+th{font-size:15px;color:var(--soft);font-weight:600;background:var(--card)}
+.tag{display:inline-block;font-size:14px;font-weight:600;padding:1px 8px;border-radius:99px;white-space:nowrap;margin:1px 0}
 .ok{background:var(--tealbg);color:var(--teal)}
 .no{background:var(--warmbg);color:var(--warm)}
 .mid{background:var(--goldbg);color:var(--gold)}
-.inf{font-size:12px;font-weight:600;color:var(--gold);background:var(--goldbg);border-radius:4px;padding:0 5px;white-space:nowrap}
+.inf{font-size:13.5px;font-weight:600;color:var(--gold);background:var(--goldbg);border-radius:4px;padding:0 5px;white-space:nowrap}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(19em,1fr));gap:16px;margin-top:16px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px;margin-top:16px}
 .card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
@@ -78,73 +78,134 @@ th{font-size:13px;color:var(--soft);font-weight:600;background:var(--card)}
 .msg{background:var(--bg);border:1px dashed var(--teal);border-radius:10px;padding:16px 18px;font-size:15.5px;white-space:pre-line}
 .copy{margin-top:10px;font:600 14px Inter,sans-serif;background:var(--teal);color:var(--bg);border:0;border-radius:8px;padding:10px 16px;cursor:pointer;min-height:44px}
 .copy:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
-.who{font-size:13px;font-weight:700;color:var(--teal);margin-top:10px}
+.who{font-size:15px;font-weight:700;color:var(--teal);margin-top:10px}
 .who.m{color:var(--warm)}
 .who.o{color:var(--gold)}
 .who.a{color:var(--soft)}
 .checks{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:10px}
 .checks li{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px 12px 44px;position:relative}
 .checks li::before{content:"";position:absolute;left:14px;top:15px;width:18px;height:18px;border:2px solid var(--teal);border-radius:4px}
-.checks li small{display:block;color:var(--soft);font-size:13.5px;margin-top:3px}
+.checks li small{display:block;color:var(--soft);font-size:15px;margin-top:3px}
 .links{columns:2 18em;column-gap:28px;padding-left:1.1em}
 .links li{margin:.35em 0;break-inside:avoid}
-footer{font-size:13.5px;color:var(--soft)}
-@media(max-width:600px){.rows{--lab:92px}.row .name{font-size:12.5px}.seg{font-size:11px;padding:0 5px}table{font-size:13.5px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--soft);font-size:12.5px}}
+footer{font-size:15px;color:var(--soft)}
+@media(max-width:600px){.rows{--lab:92px}.row .name{font-size:12.5px}.seg{font-size:11px;padding:0 5px}table{font-size:15px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--soft);font-size:14px}}
+.miles{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px}
+.miles li{border-left:4px solid var(--teal);background:var(--card);border-radius:0 10px 10px 0;padding:10px 14px}
+.miles li b{display:block;color:var(--teal)}
+.miles li.alt{border-color:var(--gold)}.miles li.alt b{color:var(--gold)}
+.week li b.p{color:var(--teal)}
+details.more{margin-top:16px;border:1px solid var(--rule);border-radius:10px;padding:12px 16px;background:var(--bg)}
+details.more>summary{cursor:pointer;font-weight:600;color:var(--teal);min-height:32px}
+.tobtn{display:inline-block;margin-top:14px;font:600 15px Inter,sans-serif;background:var(--bg);color:var(--teal);border:2px solid var(--teal);border-radius:8px;padding:10px 16px;cursor:pointer;min-height:44px}
+.you{border:2px solid var(--warm);background:var(--warmbg);border-radius:12px;padding:18px 20px}
+@media print{nav.toc,.copy,.tobtn,#preguntas,#enlaces,#tecnologia{display:none!important}body{font-size:12.5pt;background:#fff;color:#000}.hero,.callout,.card,.checks li,.miles li{background:#fff!important}a[href^="tel"]::after{content:""}section{break-inside:auto}.card,.checks li{break-inside:avoid}}
 </style>
 
 <header class="band hero">
 <div class="wrap">
-  <p class="small" style="margin:0 0 8px">Actualizado el 8 de diciembre de 2026, después de platicar con Rodrigo · Querétaro</p>
+  <p class="small" style="margin:0 0 8px">Actualizado el 8 de diciembre de 2026, después de platicar con Rodrigo y de la revisión de una mesa de expertos · Querétaro</p>
   <h1>Plan para que Rodrigo termine la prepa y descubra qué quiere estudiar</h1>
-  <p class="lead"><b>En corto:</b> Rodrigo tiene 17 años (cumple 18 el 7 de noviembre de 2027) y ya dijo lo que quiere: <b>primero terminar la prepa</b>, de preferencia con un maestro que lo guíe, y al mismo tiempo mejorar en computación (Word, Excel). Dice que puede dedicar <b>unas 2 horas al día</b> a estudiar; el plan parte de ahí y puede crecer si le va bien.</p>
-  <div class="verdict">
-    <div class="v"><b>1. Prepa primero</b>Inscribirse ya a Prepa Abierta COBAQ (todo el año, sin edad mínima) con asesorías con maestro, y en paralelo preguntar por el Bachillerato Mixto UAQ, que tiene clases presenciales. Ver <a href="#prepa">opciones</a>.</div>
-    <div class="v"><b>2. Computación desde su nivel real</b>Primero ver qué tanto sabe; luego básico y después Word y Excel. Mate con Khan Academy, que ya conoce. Ver <a href="#nivelacion">la ruta</a>.</div>
-    <div class="v warn"><b>Paso 1: orientador vocacional</b>Alguien que lo guíe directamente y conozca distintas profesiones e industrias, como piden sus abuelos. Ver <a href="#orientador">opciones con puntaje</a>.</div>
-  </div>
+  <p class="lead"><b>En corto:</b> Rodrigo tiene 17 años (cumple 18 el 7 de noviembre de 2027) y ya dijo lo que quiere: <b>primero terminar la prepa</b>, de preferencia con un maestro que lo guíe, y al mismo tiempo mejorar en computación (Word, Excel). Dice que puede dedicar <b>unas 2 horas al día</b>. Un orientador vocacional lo acompaña desde el principio, como pidieron sus abuelos.</p>
+  <div class="callout w" style="background:var(--bg)"><h2 style="font-size:24px">Esta semana (diciembre)</h2>
+  <ul class="checks">
+    <li><b>Abrahan</b> llama al orientador <b>Pablo Ruiz Pérez</b> (o a María Fernanda Rodríguez Verdín) y pide una primera plática para Rodrigo. <small>Detalles en <a href="#orientador">Orientador</a>. Abrahan solo hace este primer contacto.</small></li>
+    <li><b>Mamá</b> pide las <b>boletas o el certificado parcial</b> en la última escuela de Rodrigo y pregunta si puede reinscribirse donde se quedó. <small>Así sabemos qué materias ya pasó.</small></li>
+    <li><b>Mamá</b> junta acta, CURP, certificado de secundaria y su propia INE. <small>Son los papeles para inscribirlo.</small></li>
+    <li><b>Mamá</b> llama al COBAQ, <a href="tel:4422482869">442 248 2869</a>, y escribe al Mixto UAQ por <a href="https://wa.me/524427221692">WhatsApp 442 722 1692</a>. <small>Preguntas en <a href="#contactar">A quién contactar</a>.</small></li>
+    <li><b>Rodrigo</b> piensa: ¿qué me gustaría estar haciendo dentro de un año? <small>Su respuesta guía todo el plan.</small></li>
+  </ul>
+  <p class="small" style="margin-top:12px"><b>Lo siguiente, en enero:</b> medir su nivel (sin calificación), escoger con él orientador y escuela, e inscribirlo.</p>
+  <button class="tobtn" type="button" onclick="print()">Imprimir el plan</button></div>
 
-  <div class="tl" aria-label="Línea de tiempo comparando rutas">
-    <h3>Si empieza ya: prepa terminada entre mediados de 2028 y principios de 2029</h3>
-    <p class="small" style="margin:2px 0 0">Estimación. Puede ser antes si le reconocen materias o si avanza 2 módulos por mes.</p>
-    <div class="rows" id="rows"></div>
-    <div class="legend">
-      <span style="--c:var(--goldbg)">Trámites</span><span style="--c:var(--teal)">Prepa</span><span style="--c:var(--warmbg)">Tecnología</span><span style="--c:var(--gold)">Certificado (estimado)</span>
-    </div>
-    
+  <div class="tl">
+    <h3>¿Cuándo podría terminar la prepa?</h3>
+    <p class="small" style="margin:2px 0 0">Son estimados: todavía no sabemos su nivel ni cuántas materias le reconocen.</p>
+    <ol class="miles">
+      <li><b>Diciembre 2026</b>Papeles y primeras llamadas</li>
+      <li><b>Enero 2027</b>Medir su nivel, escoger escuela y empezar</li>
+      <li class="alt"><b>Mediados de 2027</b>Si ya está listo: examen ACREDITA-BACH (un solo examen para toda la prepa). El certificado llega unos meses después.</li>
+      <li><b>Finales de 2028 a 2029</b>Si sigue por módulos en Prepa Abierta. Antes si le reconocen materias.</li>
+    </ol>
   </div>
 
   <nav class="toc" aria-label="Secciones">
-    <a href="#dijo">Lo que dijo Rodrigo</a><a href="#orientador">Orientador vocacional</a><a href="#pasos">Pasos a seguir</a><a href="#prepa">La prepa</a><a href="#contactar">A quién contactar</a><a href="#nivelacion">Computación y mate</a><a href="#tecnologia">Tecnología</a><a href="#preguntas">Preguntas</a><a href="#enlaces">Enlaces</a>
+    <a href="#rodrigo">Para Rodrigo</a><a href="#pasos">Primeros 90 días</a><a href="#orientador">Orientador</a><a href="#prepa">Opciones de prepa</a><a href="#contactar">Teléfonos</a><a href="#nivelacion">Computación y mate</a><a href="#tecnologia">Tecnología</a><a href="#dijo">Lo que dijo</a><a href="#enlaces">Enlaces</a>
   </nav>
 </div>
 </header>
 
 
-<section class="band" id="dijo"><div class="wrap">
-  <h2>Lo que nos dijo Rodrigo</h2>
-  <p class="intro">De la primera plática con Abrahan. El plan de abajo ya está ajustado a esto.</p>
-  <div class="grid2">
-    <div class="card"><h4>Lo que quiere</h4><ul>
-      <li><b>Prioridad: terminar la prepa primero.</b> Quiere ver opciones de prepa <b>presencial</b>.</li>
-      <li>Le gustaría que lo guíe <b>un maestro</b>.</li>
-      <li>Dice que aprende de todas las formas, y que en línea también le funciona si es disciplinado.</li>
-      <li>Le interesa aprender Word y Excel. Todavía <b>no sabemos su nivel real</b> en computación.</li>
-    </ul></div>
-    <div class="card"><h4>Dónde está hoy</h4><ul>
-      <li><b>Computadora:</b> guarda archivos y manda correos con adjunto, pero no bien. Parece que ya conoce algún curso de la Fundación Carlos Slim <span class="inf">por confirmar</span>.</li>
-      <li><b>Matemáticas:</b> dice que no está mal. Ya conoce Khan Academy. Recordó temas como fracciones y numeración maya.</li>
-      <li><b>Materias que le gustaban:</b> matemáticas, química y filosofía.</li>
-      <li><b>Tiempo:</b> dice que puede estudiar <b>unas 2 horas al día</b>. No trabaja.</li>
-    </ul></div>
-  </div>
-  <div class="callout w"><b>Falta:</b> hasta qué semestre llegó y en qué escuela, y sus boletas o certificado parcial con las materias que pasó. Sin eso no se sabe cuántos exámenes o semestres le faltan. Es el primer trámite.</div>
+<section class="band" id="rodrigo"><div class="wrap">
+  <div class="you"><h2>Para ti, Rodrigo</h2>
+  <p>Este plan es <b>tuyo</b>. Tu familia lo armó para ayudarte, pero las decisiones grandes las tomas tú:</p>
+  <ul>
+    <li><b>Tú escoges a tu orientador:</b> platicas con dos y te quedas con el que te caiga mejor.</li>
+    <li><b>Tú escoges la escuela</b> (Prepa Abierta o Bachillerato Mixto UAQ) después de ver tu nivel.</li>
+    <li><b>Tú armas tu horario</b> con el orientador, y puedes pedir cambios en cada revisión.</li>
+    <li>Lo que platiques con tu orientador es tuyo; a la familia solo se le cuentan los avances que tú apruebes.</li>
+  </ul>
+  <p>No hay que saberlo todo ahora. La meta de este año es <b>terminar la prepa</b> y conocer opciones; la carrera se decide después.</p></div>
 </div></section>
 
+<section class="band" id="pasos"><div class="wrap">
+  <h2>Primeros 90 días: quién hace qué</h2>
+  <p class="intro">Ajustado a lo que dijo Rodrigo: <b>la prepa primero</b>, con maestro, y unas 2 horas de estudio al día. Cada tarea dice quién la hace. Abrahan solo hace el primer contacto con los orientadores.</p>
+  <div class="grid3">
+    <div class="card"><h3>Diciembre · papeles</h3>
+      <div class="who a">Abrahan</div><ul><li>Llamar a Pablo Ruiz Pérez y a María Fernanda Rodríguez Verdín (<a href="#orientador">Orientador</a>) y pasar los contactos a la mamá.</li></ul>
+      <div class="who m">Mamá</div><ul><li><b>Conseguir las boletas</b> o el certificado parcial y anotar hasta qué semestre llegó. Preguntar si puede reinscribirse en esa escuela.</li><li>Juntar acta, CURP, certificado de secundaria y su INE.</li><li>Llamar al COBAQ (<a href="tel:4422482869">442 248 2869</a>) y al Mixto UAQ (<a href="https://wa.me/524427221692">WhatsApp 442 722 1692</a>).</li></ul>
+      <div class="who">Rodrigo</div><ul><li>Descansar y pensar qué le gustaría estar haciendo en un año. Nada de pruebas todavía.</li></ul>
+    </div>
+    <div class="card"><h3>Enero · medir y empezar</h3>
+      <div class="who">Rodrigo</div><ul><li><b>Primeras 2 semanas:</b> platicar con los dos orientadores y escoger uno.</li><li>Una sola prueba de nivel, sin calificación: diagnóstico de mate de Khan Academy y, con alguien de la familia, crear una carpeta, guardar un documento y mandar un correo con adjunto.</li></ul>
+      <div class="who m">Mamá</div><ul><li>Con el resultado y las boletas, <b>decidir con Rodrigo</b> entre Prepa Abierta COBAQ y Mixto UAQ (si abre en enero) <b>antes de empezar</b>, e inscribirlo.</li></ul>
+      <div class="who o">Orientador</div><ul><li>Sesiones 1 y 2: conocerlo, prueba de intereses y armar con él su horario.</li></ul>
+      <div class="who">Rodrigo</div><ul><li>Empezar su primer módulo con asesoría del maestro.</li></ul>
+    </div>
+    <div class="card"><h3>Febrero y marzo · ritmo</h3>
+      <div class="who">Rodrigo</div><ul><li>Pedir y presentar su <b>primer examen</b>, de un módulo que se le facilite, para ganar confianza.</li><li>Si la prepa ya va en ritmo: taller de computación del nivel que le salió (CECEQ, ICATEQ o CECATI).</li></ul>
+      <div class="who o">Orientador</div><ul><li>Sesión 3: opciones y pláticas con gente que trabaja.</li></ul>
+      <div class="who m">Mamá o un tío</div><ul><li><b>Una salida al mes, sin compromiso</b>, solo a ver y preguntar: un evento gratis de <a href="https://bloqueqro.municipiodequeretaro.gob.mx/agenda-cursos">BLOQUE</a> (tecnología, registro en la App Ciudad); un día abierto en un laboratorio o universidad (por ejemplo, Semana del Cerebro del Instituto de Neurobiología UNAM Juriquilla en marzo <span class="inf">por confirmar</span>); una conferencia abierta de las facultades de Filosofía o Ingeniería de la UAQ. Después, una sola pregunta: ¿qué te gustó y qué no?</li></ul>
+    </div>
+  </div>
+  <h3 style="margin-top:26px">Horario propuesto: 2 horas al día</h3>
+  <p class="small">Es una propuesta. Rodrigo la ajusta con el orientador en enero.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Día</th><th>Primera hora</th><th>Segunda hora</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Día"><b>Lunes y miércoles</b></td><td data-l="1.ª hora">Prepa: estudiar el módulo del COBAQ</td><td data-l="2.ª hora">Prepa: ejercicios del módulo</td></tr>
+      <tr><td data-l="Día"><b>Martes y jueves</b></td><td data-l="1.ª hora">Prepa: módulo del COBAQ</td><td data-l="2.ª hora">Computación: taller o práctica de Word y Excel</td></tr>
+      <tr><td data-l="Día"><b>Viernes</b></td><td data-l="1.ª hora">Matemáticas en Khan Academy</td><td data-l="2.ª hora">Repaso de la semana y dudas para el asesor</td></tr>
+      <tr><td data-l="Día"><b>Sábado (opcional)</b></td><td data-l="1.ª hora" colspan="2">Asesoría presencial del COBAQ o taller, si hay en ese horario</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Unas 6 a 8 de las 10 horas por semana van a la prepa, porque es su prioridad. <b>Empezar ligero:</b> en enero solo prepa y mate; el taller de computación entra en febrero, si el horario de la prepa ya funciona. Un día de descanso a la semana. En un día malo bastan 30 minutos: lo importante es no cortar la racha. Programación entra después, cuando ya maneje bien la computadora.</p>
+  <p class="small" style="margin-top:8px"><b>Va bien al día 90 si:</b> 1) está inscrito, 2) presentó al menos 1 examen y 3) <b>él mismo dice que el plan le funciona</b>. Lo demás (Word sin ayuda, más exámenes) es extra.</p>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card"><b>Revisiones: día 30, 60 y 90</b><p>Rodrigo, su mamá y el orientador, 20 minutos. <b>Rodrigo habla primero</b>; luego opinan mamá y orientador. ¿Cuántos días cumplió? ¿Qué examen sigue? ¿Cómo se siente, del 1 al 10? ¿Qué ajustamos?</p></div>
+    <div class="card"><b>Si se atrasa</b><p>Si dos semanas seguidas no cumple el horario o no presenta un examen programado: platicar sin regaños, revisar con el orientador qué pasó (ánimo, la materia, el horario) y <b>bajar la carga, no quitar la prepa</b>. Atrasarse es normal; lo importante es no dejarla.</p></div>
+    <div class="card"><b>Papel de los abuelos</b><p>Pagar el orientador y las cuotas si pueden. Una comida o plática cada 15 días donde él cuente lo que quiera, y <b>celebrar cada examen aprobado</b>. No supervisan el horario: eso es de Rodrigo y su mamá. Lo que Rodrigo platica con el orientador es suyo.</p></div>
+  </div>
+</div></section>
 
 <section class="band" id="orientador"><div class="wrap">
-  <h2>Paso 1: un orientador vocacional que lo acompañe</h2>
-  <p class="intro">Sus abuelos quieren a alguien que oriente a Rodrigo <b>directamente</b> y que conozca <b>distintas profesiones e industrias</b>. Por eso es lo primero del plan. La lista pasó por tres revisiones (8 de diciembre de 2026): nuestra búsqueda, un revisor independiente que verificó los datos y un revisor con enfoque de experto en orientación vocacional, que cambió la forma de calificar. Los puntajes son estimaciones, no calificaciones oficiales.</p>
+  <h2>Orientador vocacional: lo primero del plan</h2>
+  <p class="intro">Sus abuelos quieren a alguien que oriente a Rodrigo <b>directamente</b> y que conozca <b>distintas profesiones e industrias</b>. Por eso es lo primero del plan. Abajo están los dos recomendados; la lista completa con puntajes está más abajo, para quien quiera verla.</p>
   <p class="intro" style="margin-top:-4px"><b>El orientador no frena la prepa:</b> la inscripción al COBAQ va al mismo tiempo, sin esperar la primera sesión.</p>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card first"><span class="tag ok">Recomendación</span><h3 style="margin-top:8px">A quién llamar primero</h3><p><b>1) Orientador principal: Pablo Ruiz Pérez</b>, por su experiencia en orientación vocacional en una universidad. Preguntarle si esa experiencia fue orientación uno a uno y qué incluyen los $5,000 (¿hay seguimiento?). Si $5,000 es mucho, <b>María Fernanda Rodríguez Verdín</b> (desde $600, en El Pueblito y en línea), la única con una reseña vocacional verificada.</p><p><b>2) Rodrigo elige:</b> tiene una llamada corta o primera sesión con los dos y él decide con quién sigue.</p><p><b>3) Para conocer el mundo real:</b> pláticas con gente que trabaja (sesión 3), la sesión gratis de <b>La Guía de la Vida</b> y salidas sin compromiso (ver <a href="#pasos">febrero</a>).</p></div>
+    <div class="card"><h3>Qué preguntarles</h3><ul>
+      <li>¿Qué pruebas usa? Buscar pruebas de intereses como Strong o SDS. Desconfiar si solo usa MBTI (prueba de personalidad que no sirve para elegir carrera).</li>
+      <li>¿Ha trabajado con jóvenes que dejaron la prepa?</li>
+      <li>¿Entrega un informe escrito y un plan?</li>
+      <li>¿Cómo es el seguimiento y cuánto cuesta el paquete completo?</li>
+      <li>¿Qué días y horarios tiene disponibles?</li>
+      <li>¿Qué le comparte a la familia y qué queda entre usted y Rodrigo?</li>
+    </ul></div>
+  </div>
+  <details class="more"><summary>Ver las 9 opciones de orientador y cómo las calificamos</summary>
+  <p class="small">La lista pasó por tres revisiones (8 de diciembre de 2026). Los puntajes son estimaciones nuestras, no calificaciones oficiales. Alejandra Castro Parrales bajó a 43 al revisar su perfil: es psicoterapeuta y no muestra experiencia vocacional.</p>
   <div class="callout w"><b>Lo que dijeron los expertos:</b> nadie conoce a fondo muchas industrias. Un buen orientador tiene <b>un método serio</b> y <b>conecta a Rodrigo con gente real que trabaja</b> (entrevistas con profesionales, cursos de prueba). Y con dos abandonos, la meta inmediata no es escoger carrera: es <b>entender por qué dejó la escuela y que esta vez termine la prepa</b>. La carrera se decide después, cuando haya probado lo que le gusta.</div>
   <div class="callout"><b>Cómo se calcula el puntaje (100):</b> método vocacional serio, como pruebas de intereses Holland o Strong y un plan escrito (25) · experiencia con adolescentes que dejaron la escuela (20) · conocimiento amplio de opciones de estudio y trabajo (20) · credenciales verificables, como la cédula (15) · evidencia de orientación vocacional, como reseñas o un puesto en una universidad (10) · horarios, en línea, seguimiento y costo (10).</div>
   <div class="scroll"><table class="stack">
@@ -161,109 +222,63 @@ footer{font-size:13.5px;color:var(--soft)}
       <tr><td data-l="Quién"><b><a href="https://www.doctoralia.com.mx/perfil/paulina-lopez-gonzalez">Lic. Paulina López González</a></b></td><td data-l="Formación">Psicóloga, cédula 9966615.</td><td data-l="Evidencia">Sin reseñas</td><td data-l="Modalidad">Solo presencial. Precio no publicado.</td><td data-l="Puntaje"><b>35</b></td></tr>
     </tbody>
   </table></div>
-  <div class="grid2" style="margin-top:16px">
-    <div class="card first"><span class="tag ok">Recomendación</span><h3 style="margin-top:8px">A quién llamar primero</h3><p><b>1) Orientador principal: Pablo Ruiz Pérez</b>, por su experiencia en orientación vocacional en una universidad. Preguntarle si esa experiencia fue orientación uno a uno y qué incluyen los $5,000 (¿hay seguimiento?). Si $5,000 es mucho, <b>María Fernanda Rodríguez Verdín</b> (desde $600, en El Pueblito y en línea), la única con una reseña vocacional verificada.</p><p><b>2) Para conocer el mundo real:</b> pláticas con gente que trabaja (ver sesión 3), la sesión gratis de <b>La Guía de la Vida</b> y un curso gratis en <a href="https://bloqueqro.municipiodequeretaro.gob.mx/agenda-cursos">BLOQUE</a>, para que pruebe la tecnología en la práctica.</p><p class="small">El primer revisor la ponía en primer lugar por sus reseñas; el experto señaló que casi todas son de terapia. Alejandra Castro Parrales bajó a 43 al revisar su perfil completo: es psicoterapeuta y no muestra experiencia vocacional.</p></div>
-    <div class="card"><h3>Qué preguntarles</h3><ul>
-      <li>¿Qué pruebas usa? Buscar Strong o SDS (intereses Holland). Desconfiar si solo usa MBTI.</li>
-      <li>¿Ha trabajado con jóvenes que dejaron la prepa?</li>
-      <li>¿Entrega un informe escrito y un plan?</li>
-      <li>¿Cómo es el seguimiento y cuánto cuesta el paquete completo?</li>
-      <li>¿Qué días y horarios tiene disponibles?</li>
-    </ul></div>
-  </div>
+  </details>
   <h3 style="margin-top:22px">Cómo deberían ser las primeras 3 sesiones</h3>
   <div class="grid3">
-    <div class="card"><b>1. Su historia y la meta inmediata</b><p>Platicar sin juzgar por qué dejó la prepa dos veces. Revisar si hay dificultades de aprendizaje, atención o ánimo, y canalizar si hace falta. Armar el plan de Prepa Abierta en unas 2 horas al día. Cierre breve con la familia.</p></div>
-    <div class="card"><b>2. Evaluación</b><p>Prueba de intereses (Strong o SDS). Medir su nivel real en mate y computación. Platicar de sus modelos a seguir, intereses y valores.</p></div>
-    <div class="card"><b>3. Resultados y acción</b><p>Revisar opciones (por ejemplo TSU en TI, ingeniería de software, certificaciones cortas, o la ruta de química). Tareas concretas: 3 pláticas cortas con gente que trabaja: una en tecnología, una en química o industria (laboratorio, alimentos, manufactura) y una que use las matemáticas o la filosofía (por ejemplo, un maestro). Si se puede, acompañar medio día a alguien en su trabajo. Seguimiento mensual de la prepa.</p></div>
+    <div class="card"><b>1. Conocerse</b><p>Escuchar qué quiere él. Si hace falta, preguntar con cuidado por qué dejó la prepa. Si se ven dificultades de aprendizaje o de ánimo, mandarlo con un especialista. Acordar qué se comparte con la familia.</p></div>
+    <div class="card"><b>2. Evaluación y plan de prepa</b><p>Prueba de intereses (Strong o SDS). Revisar juntos su prueba de nivel de mate y computación. Armar con él el plan de prepa y su horario de 2 horas al día.</p></div>
+    <div class="card"><b>3. Resultados y acción</b><p>Revisar opciones (por ejemplo TSU (carrera técnica de 2 años) en TI, ingeniería de software, certificaciones cortas, o la ruta de química). Tareas concretas: 3 pláticas cortas con gente que trabaja: una en tecnología, una en química o industria (laboratorio, alimentos, manufactura) y una que use las matemáticas o la filosofía (por ejemplo, un maestro). Pueden ser videollamadas de 20 minutos con conocidos de la familia, con 3 preguntas: ¿qué haces en un día normal?, ¿qué estudiaste?, ¿qué te habría gustado saber a los 17? Si se puede, acompañar medio día a alguien en su trabajo. Seguimiento mensual de la prepa.</p></div>
   </div>
   <div class="callout" style="margin-top:16px"><b>Si hay tristeza, ansiedad o le cuesta concentrarse:</b> la Facultad de Psicología de la UAQ (CESECO) atiende adolescentes a bajo costo, desde unos $100 por consulta según estudio socioeconómico <span class="inf">confirmar por teléfono</span>. Si entra al Bachillerato de la UAQ, la escuela tiene su propio Programa de Orientación Educativa (orientación vocacional, hábitos de estudio y rezago).</div>
   <p class="small" style="margin-top:12px"><b>Antes de contratar:</b> revisar la cédula en <a href="https://cedulaprofesional.sep.gob.mx/">cedulaprofesional.sep.gob.mx</a>; no pudimos abrir ese portal, así que las cédulas solo coinciden con Doctoralia. <b>Lo que no encontramos:</b> historias verificables de gente a la que le "cambiaron la vida", servicios de orientación vocacional de universidades de Querétaro abiertos al público, ni programas de mentoría en tecnología para alguien de 17 años. La Asociación Mexicana de Profesionales de la Orientación (<a href="https://www.ampo.org.mx/">AMPO</a>) puede recomendar orientadores certificados; no pudimos ver su directorio.</p>
 </div></section>
-
-<section class="band" id="pasos"><div class="wrap">
-  <h2>Pasos a seguir: primeros 90 días</h2>
-  <p class="intro">Ajustado a lo que dijo Rodrigo: <b>la prepa primero</b>, con maestro, y unas 2 horas de estudio al día. Abrahan hace el primer contacto con el orientador; lo demás lo llevan Rodrigo, su familia y el orientador.</p>
-  <div class="grid3">
-    <div class="card"><h3>Semanas 1 y 2 · diciembre</h3>
-      <div class="who a">Abrahan</div><ul><li><b>Primero:</b> llamar a Pablo Ruiz Pérez (o María Fernanda Rodríguez Verdín) y pedir la sesión gratis de La Guía de la Vida (<a href="#orientador">Paso 1</a>), y pasar el contacto.</li></ul>
-      <div class="who m">Mamá y Rodrigo</div><ul><li><b>Conseguir las boletas</b> o el certificado parcial en la última escuela y anotar hasta qué semestre llegó.</li><li>Juntar acta, CURP, certificado de secundaria y la INE de la mamá.</li><li>Llamar al COBAQ (442 248 2869) y al Mixto UAQ (WhatsApp 442 722 1692) con las preguntas de <a href="#contactar">A quién contactar</a>.</li></ul>
-      <div class="who">Rodrigo</div><ul><li>Hacer el examen de diagnóstico de Khan Academy (1.º semestre de bachillerato).</li><li>Prueba rápida de computación con alguien de la familia: crear una carpeta, guardar un documento y mandar un correo con adjunto. Así sabemos si empieza en básico o intermedio.</li></ul>
-    </div>
-    <div class="card"><h3>Semanas 3 a 6 · enero</h3>
-      <div class="who o">Orientador</div><ul><li>Conocer a Rodrigo, mostrarle profesiones e industrias, entender por qué dejó la prepa y armar con él un horario realista.</li><li>Sesión cada semana o cada 15 días.</li></ul>
-      <div class="who m">Mamá</div><ul><li>Inscribirlo a Prepa Abierta COBAQ y pedir la equivalencia. Si el Mixto UAQ abre en enero y el horario le queda, comparar y elegir una.</li></ul>
-      <div class="who">Rodrigo</div><ul><li>Empezar su primer módulo con asesoría presencial del COBAQ.</li><li>30 minutos de mate en Khan Academy los viernes.</li><li>Seguir el horario de 2 horas diarias (abajo).</li></ul>
-    </div>
-    <div class="card"><h3>Semanas 7 a 12 · febrero</h3>
-      <div class="who">Rodrigo</div><ul><li>Presentar sus primeros 2 exámenes.</li><li>Si la prepa ya va en ritmo: inscribirse a un taller de computación (CECEQ, ICATEQ o CECATI), del nivel que le salió en la prueba.</li><li>Ir a un evento gratis de BLOQUE o GDG Querétaro, para ver de cerca la tecnología.</li></ul>
-      <div class="who o">Orientador</div><ul><li>Revisar avance y ajustar el horario si no le está funcionando.</li></ul>
-    </div>
-  </div>
-  <h3 style="margin-top:26px">Horario realista: 2 horas al día</h3>
-  <div class="scroll"><table class="stack">
-    <thead><tr><th>Día</th><th>Primera hora</th><th>Segunda hora</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Día"><b>Lunes y miércoles</b></td><td data-l="1.ª hora">Prepa: estudiar el módulo del COBAQ</td><td data-l="2.ª hora">Prepa: ejercicios del módulo</td></tr>
-      <tr><td data-l="Día"><b>Martes y jueves</b></td><td data-l="1.ª hora">Prepa: módulo del COBAQ</td><td data-l="2.ª hora">Computación: taller o práctica de Word y Excel</td></tr>
-      <tr><td data-l="Día"><b>Viernes</b></td><td data-l="1.ª hora">Matemáticas en Khan Academy</td><td data-l="2.ª hora">Repaso de la semana y dudas para el asesor</td></tr>
-      <tr><td data-l="Día"><b>Sábado (opcional)</b></td><td data-l="1.ª hora" colspan="2">Asesoría presencial del COBAQ o taller, si hay en ese horario</td></tr>
-    </tbody>
-  </table></div>
-  <p class="small">Unas 6 de las 10 horas por semana van a la prepa, porque es su prioridad. <b>Empezar ligero:</b> en enero solo prepa y mate; el taller de computación entra en febrero, si el horario de la prepa ya funciona. Un día de descanso a la semana. En un día malo bastan 30 minutos: lo importante es no cortar la racha. Programación (freeCodeCamp) entra después, cuando ya maneje bien la computadora.</p>
-  <p class="small" style="margin-top:8px"><b>Va bien al día 90 si:</b> ya tiene sus boletas, está inscrito, presentó al menos 2 exámenes y aprobó 1 o más, manda correos y usa Word sin ayuda, cumple su horario casi todos los días y <b>sigue con ganas: él mismo dice que el plan le funciona</b>.</p>
-  <div class="grid3" style="margin-top:16px">
-    <div class="card"><b>Revisiones: día 30, 60 y 90</b><p>Rodrigo, su mamá y el orientador, 20 minutos. ¿Cuántos días cumplió? ¿Qué examen sigue? ¿Cómo se siente, del 1 al 10? ¿Qué ajustamos?</p></div>
-    <div class="card"><b>Si se atrasa</b><p>Si dos semanas seguidas no cumple el horario o no presenta un examen programado: platicar sin regaños, revisar con el orientador qué pasó (trabajo, ánimo, la materia) y <b>bajar la carga, no quitar la prepa</b>. Atrasarse es normal; lo importante es no dejarla.</p></div>
-    <div class="card"><b>Papel de los abuelos</b><p>Pagar el orientador y las cuotas si pueden, preguntarle cada 15 días qué aprendió (sin presionar) y reconocer cada examen aprobado. No supervisan el horario: eso es de Rodrigo y su mamá.</p></div>
-  </div>
-</div></section>
-
 
 <section class="band" id="prepa"><div class="wrap">
   <h2>Opciones de prepa: la más rápida y las demás</h2>
   <div class="callout w" style="margin-bottom:16px"><b>¿Puede hacer Prepa Abierta siendo menor de edad? Sí.</b> La página oficial de la SEP pide la INE del alumno y dice que, si es menor, se presenta la de su papá, mamá o tutor. El COBAQ (quien la opera en Querétaro) no pide edad mínima y se inscribe todo el año. El examen único ACREDITA-BACH tampoco: CENEVAL dice que <b>no hay restricción de edad</b>. No tiene que esperar a cumplir 18 (7 nov 2027).</div>
   <p class="intro">Revisamos las páginas oficiales de SEP, COBAQ, CENEVAL, UAQ y Prepa en Línea-SEP (dic 2026). Hay tres caminos: <b>rápido</b> (un examen), <b>a su ritmo</b> (Prepa Abierta) y <b>con escuela</b> (horario y maestros).</p>
   <div class="grid3">
-    <div class="card"><b>1. Rápido: ACREDITA-BACH</b> <span class="tag mid">El más rápido, el más difícil</span><p>Un solo examen de CENEVAL que da el certificado de prepa válido en todo el país. No importa la edad ni cuántos semestres haya hecho; solo pide el certificado de secundaria. Costo 2026: <b>$3,245</b> (incluye repetir un área sin costo). Si no pasa el global, presenta solo las áreas que le faltaron. Sede en Querétaro: COBAQ Plantel 1 Satélite. En 2026 hubo exámenes en marzo, julio y noviembre; 2027 <span class="inf">por confirmar</span>.</p><p class="small">Ojo: cubre toda la prepa (mate, ciencias, historia, lectura, cultura digital). Todavía no sabemos su nivel, así que primero hay que medirlo con la guía de práctica antes de pagar.</p></div>
-    <div class="card"><b>2. A su ritmo: Prepa Abierta COBAQ</b> <span class="tag ok">Recomendada para empezar</span><p>22 módulos, un examen por módulo, con asesorías con maestro presenciales o virtuales. Muy barata (inscripción $494, examen $101, asesoría $61). Puede inscribirse ya. Si le reconocen materias por equivalencia, son menos módulos. Con 2 h al día: <b>12 a 18 meses</b> <span class="inf">estimado</span>.</p></div>
-    <div class="card"><b>3. Con escuela: Bachillerato Mixto UAQ</b> <span class="tag mid">Si necesita horario y grupo</span><p>Desde 16 años (menor con carta e INE del tutor). Parte en plantel y parte en línea, 5 cuatrimestres (1 año 8 meses). $1,860 a $2,010 por cuatrimestre. Entra en enero, mayo y septiembre; la próxima sería enero de 2027 <span class="inf">por confirmar</span>. mixto.bac@uaq.mx · 442 192 1200 ext. 5041.</p></div>
+    <div class="card"><b>1. Rápido: ACREDITA-BACH</b> <span class="tag mid">El más rápido, el más difícil</span><p>Un solo examen de CENEVAL que da el certificado de prepa válido en todo el país. No importa la edad ni cuántos semestres haya hecho; solo pide el certificado de secundaria. Costo 2026: <b>$3,245</b> (incluye repetir un área sin costo). Si no pasa el global, presenta solo las áreas que le faltaron. Sede en Querétaro: COBAQ Plantel 1 Satélite. Hay varias fechas al año; revisar las de 2027 en ceneval.edu.mx <span class="inf">por confirmar</span>.</p><p class="small">Ojo: cubre toda la prepa (mate, ciencias, historia, lectura, cultura digital). Todavía no sabemos su nivel, así que primero hay que medirlo con la guía de práctica antes de pagar. Es común no pasarlo a la primera.</p></div>
+    <div class="card"><b>2. A su ritmo: Prepa Abierta COBAQ</b> <span class="tag ok">Recomendada para empezar</span><p>22 módulos (materias), un examen por módulo, con asesorías con maestro presenciales o virtuales. Muy barata (inscripción $494, examen $101, asesoría $61). Puede inscribirse ya. Si le reconocen materias que ya pasó (eso se llama <b>equivalencia</b>), son menos módulos. Con 2 h al día: <b>18 a 30 meses</b>, menos si le reconocen materias <span class="inf">estimado</span>.</p></div>
+    <div class="card"><b>3. Con escuela: Bachillerato Mixto UAQ</b> <span class="tag mid">Si necesita horario y grupo</span><p>Desde 16 años (menor con carta e INE del tutor). Parte en plantel y parte en línea, 5 cuatrimestres de 4 meses (1 año 8 meses). $1,860 a $2,010 por cuatrimestre. Entra en enero, mayo y septiembre; la próxima sería enero de 2027 <span class="inf">por confirmar</span>. mixto.bac@uaq.mx · 442 192 1200 ext. 5041.</p></div>
   </div>
-  <div class="callout" style="margin-top:16px"><b>Antes de elegir: medir su nivel.</b> No sabemos qué nivel tiene en ninguna materia, así que las fechas de abajo son estimados. En las primeras 2 semanas de enero: una prueba corta de mate y lectura (Khan Academy, gratis), la guía de práctica de ACREDITA-BACH y revisar sus boletas para ver qué materias aprobó. Con eso se sabe qué ruta le conviene y cuánto le falta.</div>
-  <div class="callout" style="margin-top:12px"><b>Nuestra recomendación: combinar 1 y 2.</b> En enero se inscribe a Prepa Abierta COBAQ y estudia con asesorías (le da maestro, estructura y avance real). Lo que estudia le sirve también para ACREDITA-BACH. Hacia marzo o abril repite la guía de práctica de CENEVAL: si ya le va bien, se registra al examen de mediados de 2027 y podría tener el certificado <b>a finales de 2027</b>. Si no, sigue con los módulos y termina a mediados de 2028. Así no pierde nada. Si en los primeros 60 días ve que solo no avanza, cambiar a Bachillerato Mixto UAQ.</div>
+  <div class="callout" style="margin-top:16px"><b>Antes de elegir: medir su nivel.</b> No sabemos qué nivel tiene en ninguna materia, así que las fechas son estimados. En las primeras 2 semanas de enero: la prueba de nivel (ver <a href="#pasos">enero</a>) y revisar sus boletas para ver qué materias aprobó. Con eso se sabe qué ruta le conviene y cuánto le falta.</div>
+  <div class="callout" style="margin-top:12px"><b>Nuestra recomendación: combinar 1 y 2.</b> En enero se inscribe a Prepa Abierta COBAQ y estudia con asesorías (le da maestro, estructura y avance real). Lo que estudia le sirve también para ACREDITA-BACH. Hacia marzo o abril prueba la guía de práctica de CENEVAL: si le va bien, se registra al examen de mediados de 2027 (el certificado llega unos meses después). Si no, sigue con los módulos y termina entre finales de 2028 y 2029. Así no pierde nada. <b>Si prefiere grupo y horario fijo</b>, o si su última escuela lo deja reinscribirse donde se quedó, decidirlo en enero, antes de empezar.</div>
+  <details class="more"><summary>Comparar las 7 opciones de prepa</summary>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Opción</th><th>Costo</th><th>Cómo es</th><th>Si empieza ya, termina</th><th>Entrada</th></tr></thead>
     <tbody>
-      <tr><td data-l="Opción"><b>ACREDITA-BACH (CENEVAL)</b><br><span class="tag mid">La más rápida</span></td><td data-l="Costo">$3,245 (2026)</td><td data-l="Cómo">Un examen global; si falla, exámenes por área. Sin edad mínima.</td><td data-l="Termina">Finales de 2027, si se prepara bien <span class="inf">estimado</span></td><td data-l="Entrada">Varias fechas al año (2026: registro ene, abr y ago)</td></tr>
-      <tr><td data-l="Opción"><b>Prepa Abierta COBAQ</b><br><span class="tag ok">Recomendada</span></td><td data-l="Costo">Inscripción $494, examen $101 c/u, asesoría $61, certificado $196</td><td data-l="Cómo">22 módulos a su ritmo, asesorías presenciales o virtuales</td><td data-l="Termina">Principios a mediados de 2028 <span class="inf">estimado</span></td><td data-l="Entrada">Todo el año. COBAQ 442 248 2869</td></tr>
-      <tr><td data-l="Opción"><b>Bachillerato Mixto UAQ</b><br><span class="tag mid">Con horario y maestros</span></td><td data-l="Costo">$1,860 a $2,010 por cuatrimestre</td><td data-l="Cómo">Parte presencial y parte en línea. Desde 16 años. Incluye Informática I y II.</td><td data-l="Termina">Septiembre de 2028 (si entra en enero)</td><td data-l="Entrada">Enero, mayo y septiembre. WhatsApp 442 722 1692</td></tr>
+      <tr><td data-l="Opción"><b>ACREDITA-BACH (CENEVAL)</b><br><span class="tag mid">La más rápida</span></td><td data-l="Costo">$3,245 (2026)</td><td data-l="Cómo">Un examen global; si falla, exámenes por área. Sin edad mínima.</td><td data-l="Termina">Examen a mediados o finales de 2027 si está listo; certificado unos meses después <span class="inf">estimado</span></td><td data-l="Entrada">Varias fechas al año; ver 2027 en ceneval.edu.mx</td></tr>
+      <tr><td data-l="Opción"><b>Prepa Abierta COBAQ</b><br><span class="tag ok">Recomendada</span></td><td data-l="Costo">Inscripción $494, examen $101 c/u, asesoría $61, certificado $196</td><td data-l="Cómo">22 módulos a su ritmo, asesorías presenciales o virtuales</td><td data-l="Termina">Finales de 2028 a 2029; antes si le reconocen materias <span class="inf">estimado</span></td><td data-l="Entrada">Todo el año. COBAQ <a href="tel:4422482869">442 248 2869</a></td></tr>
+      <tr><td data-l="Opción"><b>Bachillerato Mixto UAQ</b><br><span class="tag mid">Con horario y maestros</span></td><td data-l="Costo">$1,860 a $2,010 por cuatrimestre</td><td data-l="Cómo">Parte presencial y parte en línea. Desde 16 años. Incluye Informática I y II.</td><td data-l="Termina">Septiembre de 2028 (si entra en enero)</td><td data-l="Entrada">Enero, mayo y septiembre. <a href="https://wa.me/524427221692">WhatsApp 442 722 1692</a></td></tr>
       <tr><td data-l="Opción"><b>Bachillerato Virtual UAQ</b></td><td data-l="Costo">Inducción $500 + inscripción</td><td data-l="Cómo">En línea, examen de admisión, 100 lugares</td><td data-l="Termina">1 año y 8 meses después de entrar</td><td data-l="Entrada">Cada cuatrimestre, por convocatoria</td></tr>
       <tr><td data-l="Opción"><b>Prepa en Línea-SEP</b></td><td data-l="Costo">Gratis</td><td data-l="Cómo">En línea, un módulo al mes, entregas cada semana</td><td data-l="Termina">2029 (dura 2 años y 6 meses)</td><td data-l="Entrada">Varias convocatorias al año (la última: registro 24 ago al 2 sep 2026)</td></tr>
-      <tr><td data-l="Opción"><b>Bachillerato escolarizado UAQ</b><br><span class="tag mid">Prepa normal</span></td><td data-l="Costo">Examen EXCOBA $750; colegiatura no publicada</td><td data-l="Cómo">Presencial, Planteles Norte, Sur y Bicentenario; matutino o vespertino</td><td data-l="Termina">2030, salvo que reconozcan semestres <span class="inf">por confirmar</span></td><td data-l="Entrada">Una vez al año (clases en julio); registro en primavera</td></tr>
+      <tr><td data-l="Opción"><b>Bachillerato escolarizado UAQ</b><br><span class="tag mid">Prepa normal</span></td><td data-l="Costo">Curso propedéutico o examen equivalente $1,625 + examen EXCOBA $750 (2026); colegiatura no publicada. En 2026 pedían haber nacido desde julio de 2008 (Rodrigo sí entra) <span class="inf">confirmar 2027</span></td><td data-l="Cómo">Presencial, Planteles Norte, Sur y Bicentenario; matutino o vespertino</td><td data-l="Termina">2030, salvo que reconozcan semestres <span class="inf">por confirmar</span></td><td data-l="Entrada">Una vez al año (clases en julio); registro en primavera</td></tr>
       <tr><td data-l="Opción"><b>CECyTEQ Plantel 5 Querétaro</b><br><span class="tag ok">Prepa + Técnico en Programación</span></td><td data-l="Costo">$1,138 a $1,665 por semestre <span class="inf">fuente no oficial</span></td><td data-l="Cómo">Presencial, lunes a viernes. Calle Kiliwas · 442 260 0443</td><td data-l="Termina">2030, salvo que reconozcan semestres <span class="inf">por confirmar</span></td><td data-l="Entrada">Agosto (registro de marzo a mayo, ficha $690)</td></tr>
     </tbody>
   </table></div>
-  <p class="small" style="margin-top:8px">Escuelas privadas de "prepa en 1 o 2 años": existen en Querétaro, pero cuestan más y algunas no tienen validez oficial. Si se considera una, pedir su número de RVOE de la SEP y verificarlo antes de pagar. Las opciones públicas de arriba son igual de rápidas o más.</p>
+  <p class="small" style="margin-top:8px">Escuelas privadas de "prepa en 1 o 2 años": existen en Querétaro, pero cuestan más y algunas no tienen validez oficial. Si se considera una, pedir su número de RVOE (el registro que prueba que la SEP la reconoce) y verificarlo antes de pagar. Las opciones públicas de arriba son igual de rápidas o más.</p>
+  </details>
   <div class="grid3">
     <div class="card"><b>Si tiene certificado parcial</b><p>Con él se pide la equivalencia y le reconocen lo aprobado: menos exámenes.</p></div>
-    <div class="card"><b>Si solo tiene boletas</b><p>Sirven para iniciar el trámite si están firmadas y selladas, pero luego piden el certificado parcial legalizado (2 meses de plazo).</p></div>
-    <div class="card"><b>Si no tiene nada</b><p>La mamá pide el certificado parcial o historial en la última escuela donde estuvo.</p></div>
+    <div class="card"><b>Si solo tiene boletas</b><p>Sirven para iniciar el trámite si están firmadas y selladas, pero luego piden el certificado parcial legalizado (con sello oficial), con 2 meses de plazo. Preguntar costo y tiempo del trámite.</p></div>
+    <div class="card"><b>Si no tiene nada</b><p>La mamá pide el certificado parcial o historial en la última escuela donde estuvo. Preguntar también si puede <b>reinscribirse en el semestre donde se quedó</b>: así no pierde lo que ya aprobó.</p></div>
   </div>
   <p class="small" style="margin-top:12px">Para inscribirse: comprobante de pago, acta de nacimiento, certificado de secundaria y 2 fotos tamaño infantil en blanco y negro (página del COBAQ, revisada el 29/11/2026).</p>
 </div></section>
 
 <section class="band" id="contactar"><div class="wrap">
-  <h2>A quién contactar</h2>
-  <p class="intro">Para los trámites y los maestros: la <b>escuela</b> (Prepa Abierta del COBAQ y el Bachillerato Mixto UAQ). Para el orientador vocacional, ver el <a href="#orientador">Paso 1</a>; abajo está el mensaje para escribirle.</p>
+  <h2>Teléfonos y a quién contactar</h2>
+  <p class="intro">Para los trámites y los maestros: la <b>escuela</b> (Prepa Abierta del COBAQ y el Bachillerato Mixto UAQ). Para el orientador vocacional, abajo está el mensaje que Abrahan puede mandar.</p>
   <div class="grid2" style="margin-bottom:14px">
-    <div class="card first"><span class="tag ok">Para los trámites</span><h3 style="margin-top:8px">Prepa Abierta COBAQ</h3><p>CECEQ Manuel Gómez Morín, entrada A, sala 8. Av. Constituyentes esq. Luis Pasteur.<br>Tel. <b>442 248 2869</b> · prepabierta@e.cobaq.edu.mx · Lunes a viernes, 8:30 a 17:30.</p><p>Preguntar: horario de las <b>asesorías presenciales</b>, y qué papeles necesitan para reconocer sus materias.</p><p class="small">Equivalencias: equivalencias@e.cobaq.edu.mx · 442 291 9400 ext. 1403</p></div>
-<div class="card first"><span class="tag ok">Preguntar esta semana</span><h3 style="margin-top:8px">Bachillerato Mixto UAQ</h3><p>Clases presenciales y en línea con maestros. Preguntar: fecha del próximo ingreso (el último empezó el 31 de agosto; es cada cuatrimestre), en qué horario son las clases presenciales y si le reconocen las materias que ya pasó.</p><p class="small">Calle 16 de Septiembre Ote. 57, Centro · 442 192 1200 ext. 5041 o 5014 · WhatsApp 442 722 1692 · mixto.bac@uaq.mx</p></div>
+    <div class="card first"><span class="tag ok">Para los trámites</span><h3 style="margin-top:8px">Prepa Abierta COBAQ</h3><p>CECEQ Manuel Gómez Morín, entrada A, sala 8. Av. Constituyentes esq. Luis Pasteur.<br>Tel. <a href="tel:4422482869"><b>442 248 2869</b></a> · prepabierta@e.cobaq.edu.mx · Lunes a viernes, 8:30 a 17:30.</p><p>Preguntar: horario de las <b>asesorías presenciales</b>, y qué papeles necesitan para reconocer sus materias.</p><p class="small">Equivalencias: equivalencias@e.cobaq.edu.mx · 442 291 9400 ext. 1403</p></div>
+<div class="card first"><span class="tag ok">Preguntar esta semana</span><h3 style="margin-top:8px">Bachillerato Mixto UAQ</h3><p>Clases presenciales y en línea con maestros. Preguntar: ¿hay lugar para enero de 2027 y hasta qué fecha se registra? ¿En qué horario son las clases presenciales? ¿Le reconocen las materias que ya pasó?</p><p class="small">Calle 16 de Septiembre Ote. 57, Centro · 442 192 1200 ext. 5041 o 5014 · <a href="https://wa.me/524427221692">WhatsApp 442 722 1692</a> · mixto.bac@uaq.mx</p></div>
   </div>
   <div class="grid2">
-        <div><h3>Mensaje para el orientador vocacional</h3>
+        <div><h3>Mensaje para el orientador vocacional</h3><p class="small">Lo envía Abrahan.</p>
       <div class="msg" id="msg">Hola, buen día. Busco orientación vocacional para mi sobrino Rodrigo, de 17 años, en Querétaro. Dejó la prepa y quiere terminarla; le gustan las matemáticas, la química y la filosofía, y le interesa la tecnología. 
 
-Buscamos a alguien que lo oriente directamente, que le ayude a conocer distintas profesiones e industrias y que le dé seguimiento durante los próximos meses. ¿Trabaja con jóvenes en su situación? ¿Cuántas sesiones dura el proceso y cuál es el costo total?
+Buscamos a alguien que lo oriente directamente, que le ayude a conocer distintas profesiones e industrias y que le dé seguimiento durante los próximos meses. Rodrigo está de acuerdo y quiere participar en escoger. ¿Trabaja con jóvenes en su situación? ¿Cuántas sesiones dura el proceso y cuál es el costo total?
 
 Muchas gracias.</div>
       <button class="copy" id="copy" type="button">Copiar mensaje</button> <span class="small" id="copied" aria-live="polite"></span>
@@ -277,21 +292,21 @@ Muchas gracias.</div>
 
   <h3>Ruta de computación: de básico a avanzado</h3>
   <div class="grid3 route">
-    <div class="card lvl"><span class="tag ok">Nivel 1 · Básico</span><h4>Semanas 1 a 6</h4>
+    <div class="card lvl"><span class="tag ok">Nivel 1 · Básico</span><h4>Enero y febrero</h4>
       <p class="small">Prender y manejar la laptop, teclado y mouse, carpetas y archivos, internet, correo, videollamadas.</p>
       <p><b>Presencial (recomendado):</b> taller gratis de <b>Computación Básica</b> en el CECEQ Gómez Morin, o curso básico en ICATEQ / CECATI 17 (contactos abajo).</p>
-      <p><b>En casa:</b> alguien de la familia 20 a 30 minutos diarios la primera semana.</p>
+      <p><b>En casa:</b> en enero, alguien de la familia 20 a 30 minutos al día. El taller entra en febrero.</p>
       <p class="small"><b>Ya lo logró si:</b> crea una carpeta, guarda un documento, manda un correo con archivo adjunto y entra solo a Khan Academy.</p>
     </div>
     <div class="card lvl"><span class="tag mid">Nivel 2 · Intermedio</span><h4>Meses 2 a 4</h4>
       <p class="small">Word y Excel bien usados, presentaciones, buscar información, cuidar su cuenta y contraseñas.</p>
       <p><b>Presencial:</b> Excel básico e intermedio en el CECEQ (gratis), módulos de informática en ICATEQ o CECATI 17 con constancia SEP.</p>
-      <p><b>En línea gratis:</b> <a href="https://capacitateparaelempleo.org/">Capacítate para el empleo</a> y <a href="https://aprende.org/">Aprende.org</a> (Fundación Carlos Slim, con constancia) <span class="inf">catálogo por confirmar</span>.</p>
+      <p><b>En línea gratis:</b> <a href="https://aprende.org/">Aprende.org</a> (Fundación Carlos Slim, con constancia) <span class="inf">catálogo por confirmar</span>.</p>
     </div>
     <div class="card lvl"><span class="tag no">Nivel 3 · Avanzado</span><h4>Desde el mes 3 o 4</h4>
       <p class="small">Empezar a programar y entender cómo funciona una computadora por dentro.</p>
-      <p><b>En línea gratis:</b> <a href="https://www.freecodecamp.org/espanol/learn">freeCodeCamp en español</a> (páginas web) y el <a href="https://platzi.com/precios/">Curso de Programación Básica de Platzi</a> (gratis).</p>
-      <p><b>Después:</b> <a href="https://www.coursera.org/professional-certificates/soporte-de-tecnologias-de-informacion-google">Soporte de TI de Google</a> (redes y hardware), talleres de <a href="https://bloqueqro.municipiodequeretaro.gob.mx/agenda-cursos">BLOQUE</a> ya como estudiante, y a los 18 el bootcamp de Generation. Detalle en la sección <a href="#tecnologia">Tecnología</a>.</p>
+      <p><b>En línea gratis:</b> <a href="https://es.khanacademy.org/computing">Khan Academy: Computación</a>, en español; empezar por "Dibujo y animación". Después, si le gusta, <a href="https://www.freecodecamp.org/espanol/learn">freeCodeCamp</a> (páginas web).</p>
+      <p><b>Después:</b> talleres y eventos de <a href="https://bloqueqro.municipiodequeretaro.gob.mx/agenda-cursos">BLOQUE</a>. Detalle en <a href="#tecnologia">Tecnología</a>.</p>
     </div>
   </div>
 
@@ -311,13 +326,12 @@ Muchas gracias.</div>
       <ul>
         <li><b><a href="https://es.khanacademy.org/math">Khan Academy en español</a></b> (gratis). <b>Empezar aquí.</b> Cursos alineados a la SEP: 6.º de primaria, 1.º a 3.º de secundaria y 1.º a 6.º semestre de bachillerato, más "Nivelación Matemática" y "Base Matemática Inicial". Cada curso tiene un examen que le dice qué ya sabe y qué le falta.</li>
         <li><b><a href="https://www.youtube.com/@julioprofe">Julioprofe</a></b> (YouTube, gratis). Videos cortos que explican paso a paso aritmética, álgebra y geometría. Para cuando no entienda un tema.</li>
-        <li><b><a href="https://es.khanacademy.org/computing">Khan Academy: Computación</a></b> (gratis). Cuando ya domine la mate básica, une matemáticas y programación.</li>
+        <li>Si el diagnóstico sale bajo, empezar sin preocuparse en "Nivelación Matemática" de Khan Academy.</li>
       </ul>
     </div>
     <div class="card"><span class="tag mid">Presencial en Querétaro</span>
       <ul>
         <li><b>Asesorías de Prepa Abierta COBAQ</b>: $61 por asesoría, presencial o virtual, para el módulo de mate que esté estudiando.</li>
-        <li><b>Kumon</b>: evaluación inicial gratis, mensualidad no publicada <span class="inf">por confirmar</span>. Hojas diarias desde su nivel, revisión 2 veces por semana. Hacienda del Jacal 709 (442 749 3969), Camino Real de Carretas 302 (442 816 1049), Anillo Vial Fray Junípero Serra 21 (442 592 4129).</li>
         <li><b>Maestro particular</b>: aprox. $200 a $400 por hora <span class="inf">estimado</span>, una o dos horas por semana para dudas.</li>
       </ul>
     </div>
@@ -328,20 +342,40 @@ Muchas gracias.</div>
 </div></section>
 
 <section class="band" id="tecnologia"><div class="wrap">
-  <h2>Tecnología: ¿necesita la prepa para todo?</h2>
-  <p class="intro">La tecnología es una de sus opciones; el orientador le ayudará a compararla con química y otras áreas. <b>Para aprender, no necesita la prepa. Para los programas más completos, sí.</b> Puede empezar con cursos gratis, pero los bootcamps piden la prepa terminada.</p>
+  <h2>Tecnología y química: para explorar</h2>
+  <p class="intro">La tecnología es una de sus opciones; el orientador le ayudará a compararla con química y otras áreas. <b>Para aprender, no necesita la prepa. Para los programas más completos, sí.</b> Puede empezar con cursos gratis. Los programas para después de la prepa los verá con el orientador.</p>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Programa</th><th>¿Necesita prepa?</th><th>Costo</th><th>Qué aprende</th></tr></thead>
     <tbody>
-      <tr><td data-l="Programa"><b><a href="https://www.freecodecamp.org/espanol/learn">freeCodeCamp</a></b> (en línea)</td><td data-l="¿Prepa?"><span class="tag ok">No</span></td><td data-l="Costo">Gratis</td><td data-l="Aprende">Páginas web: HTML, CSS, JavaScript. <b>Por aquí empezar.</b></td></tr>
-      <tr><td data-l="Programa"><b><a href="https://platzi.com/precios/">Platzi</a></b> (en línea)</td><td data-l="¿Prepa?"><span class="tag ok">No</span></td><td data-l="Costo">Curso de Programación Básica gratis; plan anual USD $249</td><td data-l="Aprende">Rutas de programación e inglés técnico</td></tr>
+      <tr><td data-l="Programa"><b><a href="https://es.khanacademy.org/computing">Khan Academy: Computación</a></b> (en línea)</td><td data-l="¿Prepa?"><span class="tag ok">No</span></td><td data-l="Costo">Gratis</td><td data-l="Aprende">Dibujo y animación con código, en español. <b>Por aquí empezar.</b></td></tr>
+      <tr><td data-l="Programa"><b><a href="https://www.freecodecamp.org/espanol/learn">freeCodeCamp</a></b> (en línea)</td><td data-l="¿Prepa?"><span class="tag ok">No</span></td><td data-l="Costo">Gratis</td><td data-l="Aprende">Páginas web: HTML, CSS, JavaScript. Traducción al español incompleta.</td></tr>
       <tr><td data-l="Programa"><b><a href="https://icateq.edu.mx/planteles.php">ICATEQ</a></b> (presencial)</td><td data-l="¿Prepa?"><span class="tag ok">No</span> desde 15 años</td><td data-l="Costo">Bajo, no publicado</td><td data-l="Aprende">Informática y reparación de computadoras</td></tr>
-      <tr><td data-l="Programa"><b><a href="https://www.coursera.org/professional-certificates/soporte-de-tecnologias-de-informacion-google">Soporte de TI de Google</a></b> (en línea)</td><td data-l="¿Prepa?"><span class="tag ok">No</span></td><td data-l="Costo">Suscripción de Coursera, con ayuda financiera</td><td data-l="Aprende">Redes, sistemas, hardware (3 a 6 meses)</td></tr>
-      <tr><td data-l="Programa"><b><a href="https://bloqueqro.municipiodequeretaro.gob.mx/agenda-cursos">BLOQUE / Think Big Space de AWS</a></b> (presencial)</td><td data-l="¿Prepa?"><span class="tag mid">Estar inscrito</span> es para estudiantes de nivel medio superior</td><td data-l="Costo">Muchos talleres gratis</td><td data-l="Aprende">IA, robótica, videojuegos; diplomado UNAM de 120 h</td></tr>
-      <tr><td data-l="Programa"><b><a href="https://mexico.generation.org/programs/java/">Generation México</a></b> (bootcamp en línea)</td><td data-l="¿Prepa?"><span class="tag no">Sí, terminada</span> y 18 a 29 años</td><td data-l="Costo">Gratis, tiempo completo 16 semanas</td><td data-l="Aprende">Programador Java con mentores. Una opción para después de la prepa, si sigue interesado.</td></tr>
+      <tr><td data-l="Programa"><b><a href="https://bloqueqro.municipiodequeretaro.gob.mx/agenda-cursos">BLOQUE / Think Big Space de AWS</a></b> (presencial)</td><td data-l="¿Prepa?"><span class="tag mid">Depende</span> Eventos abiertos al público (registro en la App Ciudad); algunos cursos son para estudiantes de prepa: preguntar si Prepa Abierta cuenta</td><td data-l="Costo">Muchos gratis</td><td data-l="Aprende">IA, robótica, videojuegos; diplomado UNAM de 120 h</td></tr>
     </tbody>
   </table></div>
-  <div class="callout"><b>Orden recomendado:</b> 0) computación básica y mate (sección anterior); 1) freeCodeCamp en casa mientras estudia la prepa; 2) un taller en BLOQUE o curso en ICATEQ; 3) Generation u otro bootcamp después de la prepa, si sigue interesado. Para conocer a gente que trabaja en tecnología: <a href="https://gdg.community.dev/gdg-queretaro/">GDG Querétaro</a> (comunidad gratis de desarrolladores).</div>
+  <div class="callout"><b>Orden recomendado:</b> 0) computación básica y mate (sección anterior); 1) Khan Academy Computación en casa mientras estudia la prepa; 2) un evento o taller en BLOQUE o curso en ICATEQ; 3) después de la prepa, el orientador verá con él carreras o cursos más completos.</div>
+  <div class="callout w"><b>Si le gusta la química:</b> la Facultad de Química de la UAQ organiza cada año la Olimpiada Estatal de Química, gratis (en 2026 el registro cerró el 31 de mayo). Pide estar inscrito en una prepa de Querétaro: preguntar si Prepa Abierta cuenta. Una meta posible para 2027. <a href="https://quimica.uaq.mx/docs/convocatorias/2026/Convocatoria%2036a.%20Olimpiada%20Estatal%20de%20Qumica%20FQU%20%20%20%20%20%20%20%20%20%20%20%20%20%20PUBI%2007MAYO2026.pdf">Convocatoria 2026</a></div>
+</div></section>
+
+<section class="band" id="dijo"><div class="wrap">
+  <details class="more" open><summary><h2 style="display:inline">Lo que nos dijo Rodrigo</h2></summary>
+  <p class="intro">De la primera plática con Abrahan (1 de diciembre). El plan ya está ajustado a esto.</p>
+  <div class="grid2">
+    <div class="card"><h4>Lo que quiere</h4><ul>
+      <li><b>Prioridad: terminar la prepa primero.</b> Quiere ver opciones de prepa <b>presencial</b>.</li>
+      <li>Le gustaría que lo guíe <b>un maestro</b>.</li>
+      <li>Dice que aprende de todas las formas, y que en línea también le funciona si es disciplinado.</li>
+      <li>Le interesa aprender Word y Excel. Todavía <b>no sabemos su nivel real</b> en computación.</li>
+    </ul></div>
+    <div class="card"><h4>Dónde está hoy</h4><ul>
+      <li><b>Computadora:</b> guarda archivos y manda correos con adjunto, pero no bien. Parece que ya conoce algún curso de la Fundación Carlos Slim <span class="inf">por confirmar</span>.</li>
+      <li><b>Matemáticas:</b> dice que no está mal. Ya conoce Khan Academy. Recordó temas como fracciones y numeración maya.</li>
+      <li><b>Materias que le gustaban:</b> matemáticas, química y filosofía.</li>
+      <li><b>Tiempo:</b> dice que puede estudiar <b>unas 2 horas al día</b>. No trabaja.</li>
+    </ul></div>
+  </div>
+  <div class="callout w"><b>Falta:</b> hasta qué semestre llegó y en qué escuela, y sus boletas o certificado parcial con las materias que pasó. Sin eso no se sabe cuántos exámenes o semestres le faltan. Es el primer trámite.</div>
+  </details>
 </div></section>
 
 <section class="band" id="preguntas"><div class="wrap">
@@ -411,6 +445,8 @@ Muchas gracias.</div>
     <li><a href="https://www.cobaq.edu.mx/pdf/Tabulador_de_cuotas_Preparatoria_Abierta_2026.pdf">Cuotas 2026 (PDF)</a></li>
     <li><a href="https://www.cobaq.edu.mx/pdf/Guia_Revalidacion_Estudios_COBAQ.pdf">Guía de equivalencia (PDF)</a></li>
     <li><a href="https://prepaenlinea.sep.gob.mx/">Prepa en Línea-SEP</a></li>
+    <li><a href="https://prepaabierta.sep.gob.mx/inscribete">Prepa Abierta SEP: requisitos (menores con INE del tutor)</a></li>
+    <li><a href="https://talento286.ceneval.edu.mx/bachillerato/">ACREDITA-BACH (CENEVAL)</a></li>
     <li><a href="https://bachilleres.uaq.mx/">Escuela de Bachilleres UAQ (Virtual y Mixto)</a></li>
     <li><a href="https://cecyteq.edu.mx/">CECyTEQ (Técnico en Programación)</a></li>
     <li><a href="https://www.laguiadelavida.com.mx/jovenesprofesionistas">La Guía de la Vida</a></li>
@@ -419,34 +455,14 @@ Muchas gracias.</div>
     <li><a href="https://gomezmorin.queretaro.gob.mx/">CECEQ Manuel Gómez Morin (talleres de cómputo)</a></li>
     <li><a href="https://icateq.edu.mx/planteles.php">ICATEQ planteles</a></li>
     <li><a href="https://es.khanacademy.org/math">Khan Academy: matemáticas</a></li>
-    <li><a href="https://capacitateparaelempleo.org/">Capacítate para el empleo</a></li>
     <li><a href="https://www.freecodecamp.org/espanol/learn">freeCodeCamp en español</a></li>
     <li><a href="https://bloqueqro.municipiodequeretaro.gob.mx/agenda-cursos">Agenda de BLOQUE</a></li>
-    <li><a href="https://mexico.generation.org/programs/java/">Generation México: Java</a></li>
-    <li><a href="https://gdg.community.dev/gdg-queretaro/">GDG Querétaro</a> (su página solo está en inglés)</li>
   </ul>
-  <footer><p>Fuentes revisadas entre el 29 de noviembre y el 8 de diciembre de 2026; lo marcado como <span class="inf">estimado</span> es cálculo propio. Rodrigo cumple 18 el 7 de noviembre de 2027 (dato confirmado por la familia). Si termina la prepa a mediados de 2028, podría aplicar a Generation en la convocatoria siguiente.</p></footer>
+  <footer><p>Fuentes revisadas entre el 29 de noviembre y el 8 de diciembre de 2026, y revisadas por una mesa de expertos en educación, orientación vocacional, industria y diseño (8 de diciembre); lo marcado como <span class="inf">estimado</span> es cálculo propio. Rodrigo cumple 18 el 7 de noviembre de 2027 (dato confirmado por la familia).</p></footer>
 </div></section>
 
 <script>
 {
-  const months=['dic 26','jun 27','dic 27','jun 28','dic 28','jun 29','dic 29'];
-  const total=36;
-  const pct=m=>(m/total*100).toFixed(2)+'%';
-  const rows=[
-    {name:'Prepa Abierta',segs:[{a:0,b:2,c:'s-tram',t:'Inicio'},{a:2,b:18,c:'s-study',t:'22 exámenes con asesorías'}],cert:18},
-    {name:'Aprender en casa',segs:[{a:0,b:3,c:'s-tech',t:'Compu y mate'},{a:3,b:18,c:'s-tech',t:'freeCodeCamp y luego Platzi o Soporte TI'}]},
-    {name:'Talleres y bootcamp',segs:[{a:2,b:18,c:'s-tech',t:'BLOQUE / ICATEQ (ya como estudiante)'},{a:19,b:34,c:'s-tech',t:'Bootcamp gratis (Generation)'}]}
-  ];
-  const el=document.getElementById('rows');
-  const narrow=el.clientWidth<520;
-  const axis='<div class="axis">'+months.map((m,i)=>(narrow&&i%2)?'':'<span style="left:'+pct(i*6)+'">'+m+'</span>').join('')+'</div>';
-  const body=rows.map((r,ri)=>'<div class="row"><div class="name">'+r.name+'</div><div class="track">'+
-    r.segs.map(s=>'<div class="seg '+s.c+'" style="left:'+pct(s.a)+';width:calc('+pct(s.b-s.a)+' - 3px)" title="'+s.t+'">'+s.t+'</div>').join('')+
-    (r.cert?'<div class="cert" style="left:'+pct(r.cert)+'" title="Certificado estimado"></div>':'')+
-    (ri===0?'<div class="flag" style="left:0"><i style="left:4px;transform:none">Hoy</i></div><div class="flag" style="left:'+pct(18)+';background:var(--gold)"><i style="color:var(--gold)">'+(narrow?'Termina':'Prepa terminada (estimado)')+'</i></div>':'')+
-    '</div></div>').join('');
-  el.innerHTML=axis+body;
   const btn=document.getElementById('copy'),note=document.getElementById('copied');
   btn.addEventListener('click',async()=>{
     try{await navigator.clipboard.writeText(document.getElementById('msg').innerText);note.textContent='Copiado.';}
